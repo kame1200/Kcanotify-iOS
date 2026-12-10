@@ -1,0 +1,45 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Archive (Unsigned)
+        run: |
+          xcodebuild archive \
+            -project KcanotifyIOS.xcodeproj \
+            -scheme KcanotifyIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/KcanotifyIOS.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/KcanotifyIOS.xcarchive/Products/Applications/KcanotifyIOS.app build/Payload/
+          cd build
+          zip -r KcanotifyIOS.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KcanotifyIOS-IPA
+          path: build/KcanotifyIOS.ipa
