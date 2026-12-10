@@ -85,10 +85,10 @@ public struct FleetCalculator: Sendable {
                     let baseVal = (aa + remodelBonus) * sqrt(Double(slotSize))
                     baseFP += Int(floor(baseVal))
 
-                    let internal = Self.proficiencyInternalRange[alv]
-                    let stageBonus = Self.stageBonus(categoryId: catId, alv: alv)
-                    minFP += Int(floor(baseVal + sqrt(internal.min / 10.0) + Double(stageBonus)))
-                    maxFP += Int(floor(baseVal + sqrt(internal.max / 10.0) + Double(stageBonus)))
+                    let profRange = Self.proficiencyInternalRange[alv]
+let stageBonus = Self.stageBonus(categoryId: catId, alv: alv)
+minFP += Int(floor(baseVal + sqrt(profRange.min / 10.0) + Double(stageBonus)))
+maxFP += Int(floor(baseVal + sqrt(profRange.max / 10.0) + Double(stageBonus)))
                 }
 
                 let itemLoS = Double(masterItem.api_saku ?? 0)
