@@ -6,7 +6,7 @@ import Observation
 @Observable
 public final class AppContainer {
     public let trafficBridge: TrafficBridge
-    public let browserController: BrowserController
+    public var browserController: BrowserController
     public let masterDataRepository: MasterDataRepository
     public let gameStateStore: GameStateStore
     public let fleetCalculator: FleetCalculator
